@@ -1,15 +1,25 @@
 ---
 name: goal-criteria-create
 description: "Create structured acceptance criteria from a task, plan, feature spec, or codebase context, with assigned verification methods and a ready-to-paste /goal stop condition. Use when the user says 'create acceptance criteria', 'define criteria for this', 'write acceptance criteria', 'goal criteria', 'what does done look like', 'define done', 'set criteria', 'create a /goal condition', or asks to formalize what 'complete' means for any piece of work. Also use when the user wants to combine multiple verification types (tests, lint, manual checks, subagent delegation) into a single structured criteria document."
+triggers:
+  - acceptance criteria
+  - goal criteria
+  - define done
+  - write criteria
+  - verification plan
+  - goal condition
 metadata:
   short-description: Create acceptance criteria with /goal integration
   category: productivity
   tags: [acceptance-criteria, goal, verification, planning]
+  platforms: opencode
 ---
 
 # Goal Criteria Create
 
 Generate structured acceptance criteria with verification methods and a `/goal` stop condition.
+
+> **OpenCode adaptation**: OpenCode has no built-in `/goal` slash command (that is a MiMoCode feature). Still synthesize the condition string — paste it into your prompt, `AGENTS.md`, or a plan document as the standing success condition the session must satisfy before stopping.
 
 ## When to Use
 

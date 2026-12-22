@@ -17,20 +17,28 @@ memory files live in `<project_root>/.ai/`.
    - Inspect git history to retrieve recent commits if available.
 
 2. **Run Initialization CLI**:
-   - Execute the workspace initialization script:
-     ```bash
-     python coding/init-workspace/scripts/init_workspace.py --path <project_root> --output-dir .ai
-     ```
-   - If overwriting existing files is required, pass `--overwrite`.
+    - Execute the workspace initialization script bundled with this skill
+      (resolve `<skill-dir>` as the directory containing this `SKILL.md`):
+      ```bash
+      python <skill-dir>/scripts/init_workspace.py --path <project_root> --output-dir .ai
+      ```
+    - If overwriting existing files is required, pass `--overwrite`.
 
-3. **Customize Workspace Files**:
+3. **Incremental Sync (update-workspace)**:
+    - When code changes occur, new modules are added, or git commits need to be synced into `.ai/` without overwriting custom notes, run:
+      ```bash
+      python <skill-dir>/scripts/update_workspace.py --path <project_root> --output-dir .ai
+      ```
+    - It refreshes the directory tree in `.ai/ARCHITECTURE.md`, appends a dated git session log to `.ai/FEATURE_HISTORY.md`, creates missing standard folders, and preserves existing checkboxes and human-authored notes.
+
+4. **Customize Workspace Files**:
     - Update `AGENTS.md` (workspace root) with explicit build/test commands, tools, and safety boundaries.
    - Update `.ai/ARCHITECTURE.md` with system entry points and core module descriptions.
    - Seed `.ai/TASKS.md` with initial task backlog items and verification criteria.
    - Initialize `.ai/FEATURE_HISTORY.md` with active features and initial session dev summaries.
    - Ensure `.ai/LESSONS_LEARNED.md` is clean and ready for recording pitfalls and corrections.
 
-4. **Validate Workspace Setup**:
+5. **Validate Workspace Setup**:
     - Confirm `AGENTS.md` exists at the workspace root and the other 4 files exist inside `.ai/`: `LESSONS_LEARNED.md`, `FEATURE_HISTORY.md`, `TASKS.md`, `ARCHITECTURE.md`.
     - Verify formatting and clickable file links (`AGENTS.md` links to memory files as `.ai/<name>.md`).
 
@@ -58,11 +66,14 @@ look for it. All other workspace memory and agent instruction files reside in
 
 ## Resource Usage
 
+All paths below are relative to this skill's directory (the folder containing this `SKILL.md`):
+
 - Script: `scripts/init_workspace.py`
+- Sync script: `scripts/update_workspace.py`
 - Templates: `assets/*.template`
 - Guide: `references/karpathy_agent_workspace_guide.md`
 
 ## Validation
 
-1. Run `python coding/init-workspace/scripts/init_workspace.py --help` to confirm script readiness.
+1. Run `python <skill-dir>/scripts/init_workspace.py --help` and `python <skill-dir>/scripts/update_workspace.py --help` to confirm script readiness.
 2. Confirm `AGENTS.md` exists at the workspace root and the `.ai/` directory with all 4 markdown files exists, all containing non-empty project details.
