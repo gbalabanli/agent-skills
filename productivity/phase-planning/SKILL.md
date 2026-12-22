@@ -1,6 +1,22 @@
 ---
 name: phase-planning
-description: Create and maintain project planning documents in the project-root `docs/` directory by generating and synchronizing a master plan with phase plans in either split files (`docs/phases/phase-XX-slug.md`) or a consolidated roadmap file (`docs/PHASES.md` or existing equivalent). Use when Codex must break work into phases, update phase status/scope/dependencies, or keep master and phase artifacts aligned.
+description: Create and maintain synchronized master plans and phase plans in the project docs/ directory. Use when breaking work into phases, creating roadmaps, updating phase status/scope/dependencies, or keeping planning artifacts aligned.
+triggers:
+  - phase plan
+  - phase planning
+  - master plan
+  - roadmap
+  - break into phases
+  - plan phases
+  - update phase
+  - phase status
+  - project plan
+  - planning docs
+  - docs/master_plan
+  - docs/phases
+metadata:
+  tags: planning, phases, roadmap, project-management, master-plan
+  platforms: opencode
 ---
 
 # Phase Planning
